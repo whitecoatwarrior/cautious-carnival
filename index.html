@@ -1,0 +1,2465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WHITE COAT WARRIORS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* All CSS styles remain the same as in the original file */
+        :root {
+            --primary-blue: #1a56db;
+            --secondary-blue: #0ea5e9;
+            --dark-blue: #1e3a8a;
+            --light-blue: #dbeafe;
+            --accent-green: #10b981;
+            --accent-orange: #f59e0b;
+            --accent-red: #ef4444;
+            --accent-purple: #8b5cf6;
+            --accent-pink: #ec4899;
+            --accent-teal: #14b8a6;
+            --accent-yellow: #fbbf24;
+            --accent-amber: #f59e0b;
+            --vibrant-blue: #3b82f6;
+            --vibrant-green: #22c55e;
+            --vibrant-purple: #a855f7;
+            --vibrant-pink: #e879f9;
+            --gradient-blue: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            --gradient-green: linear-gradient(135deg, var(--accent-green), #34d399);
+            --gradient-orange: linear-gradient(135deg, var(--accent-orange), #f97316);
+            --gradient-red: linear-gradient(135deg, var(--accent-red), #f87171);
+            --gradient-purple: linear-gradient(135deg, var(--accent-purple), #a78bfa);
+            --gradient-pink: linear-gradient(135deg, var(--accent-pink), #f472b6);
+            --gradient-teal: linear-gradient(135deg, var(--accent-teal), #2dd4bf);
+            --gradient-yellow: linear-gradient(135deg, var(--accent-yellow), #f59e0b);
+            --gradient-vibrant: linear-gradient(135deg, #4f46e5, #7c3aed, #ec4899);
+            --shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 2px 5px rgba(0, 0, 0, 0.08);
+            --shadow-xl: 0 5px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 6px;
+            color: #1e3a8a;
+            font-size: 8.25px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 9px;
+        }
+
+        .logo h1 {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--dark-blue);
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.08);
+            margin-bottom: 1.5px;
+            background: var(--gradient-vibrant);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo p {
+            color: var(--primary-blue);
+            font-weight: 600;
+            font-size: 0.525rem;
+        }
+
+        .page {
+            background: white;
+            border-radius: 9px;
+            padding: 9px;
+            box-shadow: var(--shadow-xl);
+            width: 100%;
+            display: none;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: linear-gradient(to bottom right, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.7));
+            backdrop-filter: blur(10px);
+        }
+
+        .active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .promo-banner {
+            background: var(--gradient-vibrant);
+            color: white;
+            padding: 11.25px;
+            border-radius: 7.5px;
+            margin-bottom: 11.25px;
+            text-align: center;
+            font-size: 0.45rem;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .promo-banner::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 100%);
+            z-index: 1;
+        }
+
+        .promo-banner h2 {
+            font-size: 0.675rem;
+            margin-bottom: 6px;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 2;
+        }
+
+        .promo-banner p {
+            line-height: 1.4;
+            text-align: justify;
+            position: relative;
+            z-index: 2;
+        }
+
+        .form-group {
+            margin-bottom: 6px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 1.5px;
+            font-weight: 600;
+            color: var(--dark-blue);
+            font-size: 0.525rem;
+        }
+
+        .form-input, .form-select {
+            width: 100%;
+            padding: 4.5px 6.75px;
+            border: 1.5px solid var(--light-blue);
+            border-radius: 3.75px;
+            font-size: 0.525rem;
+            background: #f8fafc;
+            transition: all 0.2s;
+        }
+
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 2px rgba(26, 86, 219, 0.15);
+        }
+
+        .input-container {
+            position: relative;
+        }
+
+        .password-container .form-input {
+            padding-right: 22.5px;
+        }
+
+        .input-icon {
+            position: absolute;
+            right: 7.5px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary-blue);
+            font-size: 0.525rem;
+            cursor: pointer;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4.5px 7.5px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.525rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            gap: 3px;
+            width: 100%;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: var(--gradient-blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(26, 86, 219, 0.2);
+        }
+
+        .btn-contact {
+            background: var(--gradient-green);
+            color: white;
+        }
+
+        .btn-contact:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(16, 185, 129, 0.2);
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color: white;
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(37, 211, 102, 0.2);
+        }
+
+        .btn-purple {
+            background: var(--gradient-purple);
+            color: white;
+        }
+
+        .btn-purple:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(139, 92, 246, 0.2);
+        }
+
+        .btn-red {
+            background: var(--gradient-red);
+            color: white;
+        }
+
+        .btn-red:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(239, 68, 68, 0.2);
+        }
+
+        .btn-orange {
+            background: var(--gradient-orange);
+            color: white;
+        }
+
+        .btn-orange:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(245, 158, 11, 0.2);
+        }
+
+        .error-box {
+            background: #fee2e2;
+            color: var(--accent-red);
+            padding: 3.75px 5.25px;
+            border-radius: 2.25px;
+            margin-top: 4.5px;
+            display: none;
+            font-weight: 600;
+            font-size: 0.525rem;
+            border-left: 2.25px solid var(--accent-red);
+        }
+
+        .success-box {
+            background: #d1fae5;
+            color: var(--accent-green);
+            padding: 3.75px 5.25px;
+            border-radius: 2.25px;
+            margin-top: 4.5px;
+            display: none;
+            font-weight: 600;
+            font-size: 0.525rem;
+            border-left: 2.25px solid var(--accent-green);
+        }
+
+        .notification-box {
+            background: #fef3c7;
+            color: #d97706;
+            padding: 7.5px;
+            border-radius: 4.5px;
+            margin-top: 7.5px;
+            font-weight: 600;
+            font-size: 0.525rem;
+            text-align: center;
+            border-left: 3px solid #f59e0b;
+        }
+
+        .quiz-notification {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            background: white;
+            padding: 11.25px;
+            border-radius: 7.5px;
+            box-shadow: var(--shadow-xl);
+            z-index: 1000;
+            display: none;
+            max-width: 225px;
+            border-left: 3.75px solid var(--accent-green);
+            animation: slideInRight 0.3s ease;
+            transform: translateX(100%);
+        }
+
+        .quiz-notification.show {
+            display: block;
+            transform: translateX(0);
+        }
+
+        .quiz-notification.warning {
+            border-left-color: var(--accent-orange);
+        }
+
+        .quiz-notification.error {
+            border-left-color: var(--accent-red);
+        }
+
+        .quiz-notification-content {
+            display: flex;
+            flex-direction: column;
+            gap: 7.5px;
+        }
+
+        .quiz-notification-title {
+            font-weight: 700;
+            font-size: 0.6rem;
+            color: var(--dark-blue);
+        }
+
+        .quiz-notification-message {
+            font-size: 0.525rem;
+            color: #4b5563;
+        }
+
+        .quiz-notification-actions {
+            display: flex;
+            gap: 6px;
+            justify-content: flex-end;
+        }
+
+        .quiz-notification-btn {
+            padding: 3px 6px;
+            border-radius: 3px;
+            font-size: 0.4875rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+        }
+
+        .quiz-notification-btn.primary {
+            background: var(--gradient-blue);
+            color: white;
+        }
+
+        .quiz-notification-btn.secondary {
+            background: #f3f4f6;
+            color: #4b5563;
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+
+        .main-page-buttons {
+            display: grid;
+            gap: 6px;
+            margin-top: 9px;
+        }
+
+        .quiz-access-section {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            margin-top: 9px;
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 6px;
+            padding-bottom: 4.5px;
+            border-bottom: 1.5px solid var(--light-blue);
+        }
+
+        .quiz-title-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2.25px;
+            width: 80%;
+        }
+
+        .quiz-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+            font-size: 0.525rem;
+            color: var(--dark-blue);
+            font-weight: 600;
+        }
+
+        .timer-container {
+            display: flex;
+            gap: 4.5px;
+            justify-content: flex-end;
+            width: 100%;
+        }
+
+        .timer, .question-timer {
+            background: var(--gradient-blue);
+            color: white;
+            padding: 2.25px 4.5px;
+            border-radius: 7.5px;
+            font-weight: 700;
+            font-size: 0.525rem;
+            box-shadow: var(--shadow);
+            white-space: nowrap;
+        }
+
+        .timer.total-timer {
+            background: var(--gradient-orange);
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 4.5px;
+            background: #e5e7eb;
+            border-radius: 2.25px;
+            overflow: hidden;
+            margin-bottom: 6px;
+            box-shadow: var(--shadow);
+        }
+
+        .progress-bar {
+            height: 100%;
+            border-radius: 2.25px;
+            transition: width 0.4s ease;
+            background: var(--gradient-vibrant);
+        }
+
+        .question-nav {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(10.5px, 1fr));
+            gap: 2.25px;
+            margin-bottom: 6px;
+        }
+
+        .question-nav-item {
+            width: 10.5px;
+            height: 10.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 2.25px;
+            font-weight: 700;
+            font-size: 0.375rem;
+            cursor: pointer;
+            background: white;
+            border: 1.5px solid var(--light-blue);
+            transition: all 0.2s;
+        }
+
+        .question-nav-item.current {
+            background: var(--gradient-vibrant);
+            color: white;
+            border-color: var(--primary-blue);
+            transform: scale(1.1);
+        }
+
+        .question-nav-item.solved {
+            background: var(--gradient-green);
+            color: white;
+            border-color: var(--accent-green);
+        }
+
+        .question-nav-item.visited {
+            background: var(--gradient-orange);
+            color: white;
+            border-color: var(--accent-orange);
+        }
+
+        .question-container {
+            margin-bottom: 6px;
+        }
+
+        .question-text {
+            font-size: 0.5625rem;
+            font-weight: 700;
+            margin-bottom: 4.5px;
+            color: var(--dark-blue);
+        }
+
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3px;
+            margin-bottom: 6px;
+        }
+
+        .option {
+            padding: 3.75px 6px;
+            border: 1.5px solid var(--light-blue);
+            border-radius: 3.75px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+            background: #f8fafc;
+            font-size: 0.525rem;
+            position: relative;
+        }
+
+        .option:hover {
+            border-color: var(--primary-blue);
+            background: #e0f2fe;
+            transform: translateY(-1px);
+        }
+
+        .option.selected {
+            border-color: var(--primary-blue);
+            background: #dbeafe;
+        }
+
+        .option.correct {
+            border-color: var(--accent-green);
+            background: #d1fae5;
+        }
+
+        .option.incorrect {
+            border-color: var(--accent-red);
+            background: #fee2e2;
+        }
+
+        .option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .reasoning {
+            background: #f8fafc;
+            border-radius: 3.75px;
+            padding: 6px;
+            margin-top: 6px;
+            display: none;
+            border-left: 2.25px solid var(--primary-blue);
+            font-size: 0.525rem;
+        }
+
+        .reasoning-title {
+            font-weight: 700;
+            margin-bottom: 3px;
+            color: var(--dark-blue);
+            font-size: 0.5625rem;
+        }
+
+        .navigation-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            margin-top: 9px;
+        }
+
+        .nav-btn {
+            padding: 3.75px 5.25px;
+            border-radius: 3.75px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            font-size: 0.525rem;
+            display: flex;
+            align-items: center;
+            gap: 2.25px;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .btn-back {
+            background: linear-gradient(135deg, #3b82f6, #60a5fa);
+            color: white;
+        }
+
+        .btn-next {
+            background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+            color: white;
+        }
+
+        .btn-reasoning {
+            background: var(--gradient-purple);
+            color: white;
+        }
+
+        .btn-reasoning.disabled {
+            background: #dc3545;
+            color: white;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .btn-reasoning.disabled:hover {
+            background: #dc3545;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-submit {
+            background: var(--gradient-green);
+            color: white;
+        }
+
+        .results-header-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 3.75px;
+            margin-bottom: 9px;
+        }
+
+        .results-header-buttons .btn {
+            padding: 3px 4.5px;
+            font-size: 0.4875rem;
+            width: 100%;
+        }
+
+        .result-card {
+            background: linear-gradient(135deg, #f8fafc, #e0f2fe);
+            border-radius: 6px;
+            padding: 9px;
+            text-align: center;
+            margin-bottom: 9px;
+            box-shadow: var(--shadow);
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .result-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-vibrant);
+        }
+
+        .result-card h2 {
+            font-size: 0.675rem;
+            margin-bottom: 6px;
+            color: var(--dark-blue);
+        }
+
+        .result-card table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.525rem;
+            margin-top: 6px;
+            box-shadow: var(--shadow);
+        }
+
+        .result-card th, .result-card td {
+            padding: 3.75px;
+            border: 1px solid #dbeafe;
+            text-align: left;
+        }
+
+        .result-card th {
+            background-color: var(--light-blue);
+            font-weight: 600;
+        }
+
+        .result-card td {
+            background-color: #f8fafc;
+        }
+
+        .result-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 4.5px;
+            margin-top: 9px;
+        }
+
+        .all-mcqs-list {
+            display: flex;
+            flex-direction: column;
+            gap: 11.25px;
+        }
+
+        .all-mcq-item {
+            padding: 7.5px;
+            border: 1px solid var(--light-blue);
+            border-radius: 6px;
+            background: #f8fafc;
+            position: relative;
+        }
+
+        .all-mcq-item .question-text {
+            color: var(--dark-blue);
+            font-size: 0.6rem;
+            font-weight: 700;
+        }
+
+        .all-mcq-options {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            margin-top: 4.5px;
+        }
+
+        .all-mcq-option {
+            font-size: 0.525rem;
+            padding: 3px 4.5px;
+            border-radius: 3px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .all-mcq-option.correct {
+            background: #d1fae5;
+            color: var(--accent-green);
+            font-weight: 600;
+            border-color: #a7f3d0;
+        }
+
+        .all-mcq-reasoning {
+            margin-top: 6px;
+            font-size: 0.525rem;
+            color: #4b5563;
+            padding: 6px;
+            background: #f8fafc;
+            border-radius: 3px;
+            border-left: 2.25px solid var(--primary-blue);
+        }
+
+        .all-mcq-reasoning strong {
+            color: var(--dark-blue);
+        }
+
+        .quick-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 9px;
+            gap: 6px;
+        }
+
+        .stat-card {
+            flex: 1;
+            background: white;
+            border-radius: 4.5px;
+            padding: 6px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border-top: 2px solid var(--primary-blue);
+        }
+
+        .stat-card.correct {
+            border-top-color: var(--accent-green);
+        }
+
+        .stat-card.incorrect {
+            border-top-color: var(--accent-red);
+        }
+
+        .stat-card.unanswered {
+            border-top-color: var(--accent-orange);
+        }
+
+        .stat-value {
+            font-size: 0.9rem;
+            font-weight: 800;
+            margin-bottom: 1.5px;
+        }
+
+        .stat-label {
+            font-size: 0.4875rem;
+            font-weight: 600;
+            color: #6b7280;
+        }
+
+        .performance-meter {
+            width: 100%;
+            height: 6px;
+            background: #e5e7eb;
+            border-radius: 3px;
+            overflow: hidden;
+            margin: 6px 0;
+        }
+
+        .performance-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.4s ease;
+            background: var(--gradient-vibrant);
+        }
+
+        .statement {
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .assumption {
+            margin-left: 6px;
+            margin-bottom: 3px;
+        }
+
+        @media (max-width: 768px) {
+            .quiz-header {
+                flex-direction: column;
+                gap: 4.5px;
+                align-items: flex-start;
+            }
+            
+            .navigation-buttons {
+                grid-template-columns: 1fr;
+            }
+            
+            .timer-container {
+                position: relative;
+                top: auto;
+                right: auto;
+                margin-top: 3.75px;
+                justify-content: flex-end;
+                width: 100%;
+            }
+            
+            .quiz-title-container {
+                width: 100%;
+            }
+            
+            .result-actions {
+                flex-direction: column;
+            }
+            
+            .promo-banner {
+                padding: 9px;
+            }
+            
+            .promo-banner h2 {
+                font-size: 0.6rem;
+            }
+            
+            .promo-banner p {
+                font-size: 0.4125rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="quiz-notification" id="quiz-notification">
+        <div class="quiz-notification-content">
+            <div class="quiz-notification-title" id="notification-title">Quiz Progress Found</div>
+            <div class="quiz-notification-message" id="notification-message">You have an unfinished quiz. Do you want to continue where you left off?</div>
+            <div class="quiz-notification-actions">
+                <button class="quiz-notification-btn secondary" id="notification-no">Start Fresh</button>
+                <button class="quiz-notification-btn primary" id="notification-yes">Continue</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="logo">
+            <h1>WHITE COAT WARRIORS</h1>
+            <p>Excellence in Educational Assessment</p>
+        </div>
+
+        <div id="signin-page" class="page active">
+            <div class="promo-banner">
+                <h2><i class="fas fa-graduation-cap"></i> Unlock Your Potential with WHITE COAT WARRIORS</h2>
+                <p>Boost your preparation with WHITE COAT WARRIORS's realistic online tests, crafted by experts to mirror the actual exam's pattern and challenge. Experience instant feedback, detailed analysis, and flexible online access – your pathway to confidence and success!</p>
+            </div>
+            
+            <h2><i class="fas fa-lock"></i> Access Test</h2>
+            <p>Sign in or use your access code</p>
+            
+            <div class="main-page-buttons">
+                <button class="btn btn-primary" onclick="showQuizAccessForm()">
+                    <i class="fas fa-key"></i>
+                    <span>Sign In with Quiz Access Code</span>
+                </button>
+                <button class="btn btn-primary" onclick="showRegistrationPage()">
+                    <i class="fas fa-user-plus"></i>
+                    <span>Sign Up to Get Quiz Access</span>
+                </button>
+                <button class="btn btn-purple" onclick="showDeveloperAccessForm()">
+                    <i class="fas fa-code"></i>
+                    <span>Developer Access</span>
+                </button>
+            </div>
+            
+            <div id="developer-access-form" class="quiz-access-section">
+                <h3><i class="fas fa-user-secret"></i> Developer Login</h3>
+                <div class="password-container input-container">
+                    <input type="password" id="developerPassword" class="form-input" placeholder="Enter the Developer Password">
+                    <i class="fas fa-eye-slash input-icon" id="toggleDeveloperPassword"></i>
+                </div>
+                <button class="btn btn-purple" onclick="checkDeveloperPassword()">
+                    <span>Log In</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+                <div id="dev-error-box" class="error-box">
+                    <i class="fas fa-exclamation-circle"></i> Invalid developer password.
+                </div>
+            </div>
+            
+            <div id="quiz-access-form" class="quiz-access-section">
+                <h3><i class="fas fa-key"></i> Enter Quiz Access Code</h3>
+                <div class="password-container input-container">
+                    <input type="password" id="quizAccessCode" class="form-input" placeholder="Enter your 12-Digit Quiz Access Code here">
+                    <i class="fas fa-eye-slash input-icon" id="toggleQuizAccessCode"></i>
+                </div>
+                <button class="btn btn-primary" onclick="accessQuiz(document.getElementById('quizAccessCode').value)">
+                    <span>Access Quiz</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+                <div id="quiz-error-box" class="error-box">
+                    <i class="fas fa-exclamation-circle"></i> Invalid quiz access code.
+                </div>
+            </div>
+            
+        </div>
+
+        <div id="registration-page" class="page">
+            <div class="promo-banner">
+                <h2><i class="fas fa-graduation-cap"></i> Unlock Your Potential with WHITE COAT WARRIORS</h2>
+                <p>Boost your preparation with WHITE COAT WARRIORS's realistic online tests, crafted by experts to mirror the actual exam's pattern and challenge. Experience instant feedback, detailed analysis, and flexible online access – your pathway to confidence and success!</p>
+            </div>
+            
+            <h2><i class="fas fa-user-edit"></i> Student Registration</h2>
+            <p>Please provide your details to register</p>
+            
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-user"></i> Student Name</label>
+                <input type="text" id="studentName" class="form-input" placeholder="Enter your full name">
+            </div>
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-user-friends"></i> Father Name</label>
+                <input type="text" id="fatherName" class="form-input" placeholder="Enter your father's name">
+            </div>
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-envelope"></i> Email Address</label>
+                <input type="email" id="email" class="form-input" placeholder="Enter your email address">
+            </div>
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-phone"></i> Mobile Number (WhatsApp)</label>
+                <input type="tel" id="mobile" class="form-input" placeholder="+92XXXXXXXXXX">
+            </div>
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-city"></i> City / District</label>
+                <input type="text" id="city" class="form-input" placeholder="Enter your city/district">
+            </div>
+            <button class="btn btn-primary" onclick="handleRegistration()">
+                <span>Submit to Get Access to Quiz</span>
+                <i class="fas fa-arrow-right"></i>
+            </button>
+            <button class="btn btn-red" style="margin-top: 3.75px;" onclick="showPage('signin-page')">
+                <i class="fas fa-chevron-left"></i> Back to Home
+            </button>
+        </div>
+
+        <div id="quiz-page" class="page">
+            <div class="promo-banner">
+                <h2><i class="fas fa-graduation-cap"></i> Unlock Your Potential with WHITE COAT WARRIORS</h2>
+                <p>Boost your preparation with WHITE COAT WARRIORS's realistic online tests, crafted by experts to mirror the actual exam's pattern and challenge. Experience instant feedback, detailed analysis, and flexible online access – your pathway to confidence and success!</p>
+            </div>
+
+            <div class="quiz-header">
+                <div class="quiz-title-container">
+                    <h2 id="quiz-title"></h2>
+                    <div class="quiz-info">
+                        <span><i class="fas fa-book"></i> Subject: <span id="quiz-subject">Logical Reasoning</span></span>
+                        <span><i class="fas fa-clock"></i> Per MCQ: <span id="per-mcq-time">1</span> Minute</span>
+                    </div>
+                </div>
+            </div>
+            <div class="timer-container">
+                <div class="timer" id="question-timer">60</div>
+                <div class="timer total-timer" id="timer">50:00</div>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-bar" id="quiz-progress"></div>
+            </div>
+
+            <div class="question-nav" id="question-nav"></div>
+            
+            <div class="question-container">
+                <div class="question-text" id="question-text"></div>
+                <div class="options-container" id="options-container"></div>
+                <div class="reasoning" id="reasoning">
+                    <div class="reasoning-title"><i class="fas fa-lightbulb"></i> Explanation:</div>
+                    <div id="reasoning-text"></div>
+                </div>
+            </div>
+            
+            <div class="navigation-buttons">
+                <button class="nav-btn btn-back" onclick="navigateQuestion('prev')">
+                    <i class="fas fa-arrow-left"></i> Back
+                </button>
+                <button class="nav-btn btn-next" onclick="navigateQuestion('next')">
+                    Next <i class="fas fa-arrow-right"></i>
+                </button>
+                <button class="nav-btn btn-reasoning disabled" id="reasoning-btn" onclick="toggleReasoning()">
+                    <i class="fas fa-lightbulb"></i> Reasoning
+                </button>
+                <button class="nav-btn btn-submit" onclick="submitTest()">
+                    Submit <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="results-page" class="page">
+            <div class="results-header-buttons">
+                <a id="website-link" href="#" target="_blank" class="btn btn-primary"><i class="fas fa-globe"></i> Website</a>
+                <a id="whatsapp-contact-link" href="#" target="_blank" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> Whatsapp Contact</a>
+                <a id="whatsapp-community-link" href="#" target="_blank" class="btn btn-whatsapp"><i class="fas fa-users"></i> Whatsapp Community</a>
+            </div>
+            
+            <div class="quick-stats">
+                <div class="stat-card correct">
+                    <div class="stat-value" id="correct-count">0</div>
+                    <div class="stat-label">Correct</div>
+                </div>
+                <div class="stat-card incorrect">
+                    <div class="stat-value" id="incorrect-count">0</div>
+                    <div class="stat-label">Incorrect</div>
+                </div>
+                <div class="stat-card unanswered">
+                    <div class="stat-value" id="unanswered-count">0</div>
+                    <div class="stat-label">Unanswered</div>
+                </div>
+            </div>
+            
+            <div class="performance-meter">
+                <div class="performance-fill" id="performance-fill"></div>
+            </div>
+            
+            <div class="result-card">
+                <h2><i class="fas fa-user-graduate"></i> Student Information</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Field</th>
+                            <th>Detail</th>
+                        </tr>
+                    </thead>
+                    <tbody id="student-info-table"></tbody>
+                </table>
+            </div>
+
+            <div class="result-card">
+                <h2><i class="fas fa-chart-bar"></i> Test Results</h2>
+                <table>
+                    <tbody id="quiz-results-table"></tbody>
+                </table>
+            </div>
+            
+            <div class="result-actions">
+                <button class="btn btn-primary" onclick="restartTest()">
+                    <i class="fas fa-redo"></i> Retake Full Test
+                </button>
+                <button class="btn btn-primary" onclick="retakeIncorrect()">
+                    <i class="fas fa-bolt"></i> Retake Incorrect Questions
+                </button>
+                <button class="btn btn-primary" onclick="viewAllMcqs()">
+                    <i class="fas fa-clipboard-list"></i> View All MCQs
+                </button>
+            </div>
+        </div>
+
+        <div id="all-mcqs-page" class="page">
+            <h2><i class="fas fa-list-alt"></i> All MCQs and Solutions</h2>
+            <div class="all-mcqs-list" id="all-mcqs-list"></div>
+            <button class="btn btn-primary" onclick="showPage('results-page')">
+                <i class="fas fa-arrow-left"></i> Back to Results
+            </button>
+        </div>
+    </div>
+    
+    <script>
+        // ***************************************************************
+        // !! IMPORTANT: GOOGLE APPS SCRIPT URL FOR DATA LOGGING !!
+        const SHEET_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbytFFLl5Lpcl0PInTsVNvypwcdlP7M5YEK5CVQqHxQq3TTPYWkeMH701JpIa5Yd-Rs/exec';
+        // ***************************************************************
+
+        // Quiz Data - Updated with 50 Assumption-Based Questions with randomized options
+        const quizData_WCW_LR_03 = [
+            {
+                statement: "The government has decided to increase the tax on luxury cars to boost revenue collection.",
+                assumption1: "The increased tax will not significantly reduce the sales of luxury cars.",
+                assumption2: "The revenue from luxury car taxes constitutes a substantial portion of total tax revenue.",
+                options: [
+                    "Only assumption I is implicit",
+                    "Only assumption II is implicit", 
+                    "Either assumption I or II is implicit",
+                    "Neither assumption I nor II is implicit"
+                ],
+                correctAnswer: 0,
+                reasoning: "Assumption I is implicit because if the government assumes that increasing taxes will boost revenue, it must assume that sales won't decrease significantly. Assumption II is not necessarily implicit as the government might be targeting luxury cars for reasons other than their current contribution to revenue."
+            },
+            {
+                statement: "All employees of the company must undergo a cybersecurity training program.",
+                assumption1: "The current level of cybersecurity awareness among employees is inadequate.",
+                assumption2: "The training program will effectively improve cybersecurity practices.",
+                options: [
+                    "Either assumption I or II is implicit",
+                    "Only assumption II is implicit",
+                    "Only assumption I is implicit",
+                    "Neither assumption I nor II is implicit"
+                ],
+                correctAnswer: 0,
+                reasoning: "Both assumptions are implicit. If the company is mandating training, it assumes current awareness is inadequate (I) and that the training will be effective (II). Both are necessary for the decision to make logical sense."
+            },
+            {
+                statement: "The university has introduced a new course on artificial intelligence and ethics.",
+                assumption1: "There is student demand for courses combining technology and ethics.",
+                assumption2: "Existing courses do not adequately address the ethical implications of AI.",
+                options: [
+                    "Only assumption I is implicit",
+                    "Only assumption II is implicit",
+                    "Neither assumption I nor II is implicit",
+                    "Either assumption I or II is implicit"
+                ],
+                correctAnswer: 3,
+                reasoning: "Both assumptions are implicit. The university would only introduce a new course if there's demand (I) and if existing offerings are insufficient (II). These are both necessary conditions for the decision."
+            },
+            {
+                statement: "The city council has banned plastic bags in all retail stores.",
+                assumption1: "Plastic bags contribute significantly to environmental pollution.",
+                assumption2: "Alternative packaging options are readily available and affordable.",
+                options: [
+                    "Only assumption II is implicit",
+                    "Either assumption I or II is implicit",
+                    "Neither assumption I nor II is implicit",
+                    "Only assumption I is implicit"
+                ],
+                correctAnswer: 1,
+                reasoning: "Both assumptions are implicit. The council must believe plastic bags are problematic (I) and that viable alternatives exist (II) for the ban to be justified and practical."
+            },
+            {
+                statement: "The company will implement a four-day work week starting next quarter.",
+                assumption1: "Employee productivity will not decrease with reduced working days.",
+                assumption2: "The change will improve employee satisfaction and retention.",
+                options: [
+                    "Only assumption I is implicit",
+                    "Only assumption II is implicit",
+                    "Either assumption I or II is implicit",
+                    "Neither assumption I nor II is implicit"
+                ],
+                correctAnswer: 0,
+                reasoning: "Assumption I is implicit because the company wouldn't reduce work days if it expected productivity to drop significantly. Assumption II might be a hoped-for outcome but isn't necessary for the decision - the company might have other reasons for the change."
+            },
+            {
+                statement: "The hospital has decided to outsource its cleaning services to a specialized company.",
+                assumption1: "The specialized company can provide better cleaning services at lower cost.",
+                assumption2: "The hospital's current cleaning staff is inefficient or expensive.",
+                options: [
+                    "Only assumption I is implicit",
+                    "Only assumption II is implicit",
+                    "Neither assumption I nor II is implicit",
+                    "Either assumption I or II is implicit"
+                ],
+                correctAnswer: 3,
+                reasoning: "Both assumptions are implicit. The hospital must believe outsourcing will be beneficial (I) and that current arrangements are suboptimal (II) for the decision to make sense."
+            },
+            {
+                statement: "The school has made coding compulsory for all students from grade 6 onwards.",
+                assumption1: "Coding skills will be essential for future employment opportunities.",
+                assumption2: "Students at this age are capable of learning programming concepts.",
+                options: [
+                    "Only assumption I is implicit",
+                    "Only assumption II is implicit",
+                    "Neither assumption I nor II is implicit",
+                    "Either assumption I or II is implicit"
+                ],
+                correctAnswer: 3,
+                reasoning: "Both assumptions are implicit. The school must believe coding is important for future careers (I) and that students can learn it at this age (II) for the compulsory requirement to be justified."
+            },
+            {
+                statement: "The airline has removed first-class seating from all its domestic flights.",
+                assumption1: "The demand for first-class seats on domestic routes is insufficient to justify their cost.",
+                assumption2: "The space saved will be used for more profitable economy class seats.",
+                options: [
+                    "Only assumption I is implicit",
+                    "Only assumption II is implicit",
+                    "Either assumption I or II is implicit",
+                    "Neither assumption I nor II is implicit"
+                ],
+                correctAnswer: 0,
+                reasoning: "Assumption I is implicit because if first-class was profitable, the airline wouldn't remove it. Assumption II is not necessarily implicit - the space might be used for other purposes like premium economy or simply fewer seats for comfort."
+            },
+            {
+                statement: "The restaurant has introduced a completely vegan menu.",
+                assumption1: "There is sufficient demand for vegan food in the area.",
+                assumption2: "The restaurant was struggling with its previous menu concept.",
+                options: [
+                    "Only assumption I is implicit",
+                    "Only assumption II is implicit",
+                    "Either assumption I or II is implicit",
+                    "Neither assumption I nor II is implicit"
+                ],
+                correctAnswer: 0,
+                reasoning: "Assumption I is implicit because no business would completely change its menu without believing there's demand. Assumption II is not necessarily implicit - the change might be proactive rather than reactive to struggles."
+            },
+            {
+                statement: "The library has eliminated all late fees for book returns.",
+                assumption1: "Late fees were discouraging people from using the library.",
+                assumption2: "The administrative cost of collecting late fees exceeded the revenue generated.",
+                options: [
+                    "Only assumption I is implicit",
+                    "Only assumption II is implicit",
+                    "Neither assumption I nor II is implicit",
+                    "Either assumption I or II is implicit"
+                ],
+                correctAnswer: 3,
+                reasoning: "Both assumptions could be implicit. The library might believe fees were a barrier to access (I) or that they were administratively inefficient (II). At least one of these must be true for the decision to make sense."
+            },
+            {
+                statement: "The company will allow employees to work remotely indefinitely.",
+                assumption1: "Remote work does not negatively impact productivity or collaboration.",
+                assumption2: "Employees value the flexibility of remote work more than office amenities.",
+                options: [
+                    "Only assumption I is implicit",
+                    "Only assumption II is implicit",
+                    "Either assumption I or II is implicit",
+                    "Neither assumption I nor II is implicit"
+                ],
+                correctAnswer: 0,
+                reasoning: "Assumption I is implicit because the company wouldn't continue remote work if it significantly harmed productivity. Assumption II might be true but isn't necessary for the decision - the company might have other reasons like cost savings."
+            },
+            {
+                statement: "The museum has made admission free for all visitors.",
+                assumption1: "The lost admission revenue will be offset by increased spending in other areas.",
+                assumption2: "Free admission will significantly increase visitor numbers.",
+                options: [
+                    "Only assumption I is implicit",
+                    "Only assumption II is implicit",
+                    "Neither assumption I nor II is implicit",
+                    "Either assumption I or II is implicit"
+                ],
+                correctAnswer: 3,
+                reasoning: "Both assumptions are implicit. The museum must believe that free admission will bring benefits (increased visitors II) that compensate for lost revenue (through other spending I)."
+            },
+            {
+                statement: "The city will install surveillance cameras in all public parks.",
+                assumption1: "Crime in public parks is a significant concern.",
+                assumption2: "Surveillance cameras will effectively deter criminal activity.",
+                options: [
+                    "Only assumption I is implicit",
+                    "Only assumption II is implicit",
+                    "Neither assumption I nor II is implicit",
+                    "Either assumption I or II is implicit"
+                ],
+                correctAnswer: 3,
+                reasoning: "Both assumptions are implicit. The city must believe there's a crime problem (I) and that cameras will help (II) for the installation to be justified."
+            },
+            {
+                statement: "The software company will transition all its products to a subscription model.",
+                assumption1: "Customers are willing to pay recurring fees rather than one-time purchases.",
+                assumption2: "The subscription model will provide more predictable and stable revenue.",
+                options: [
+                    "Only assumption I is implicit",
+                    "Only assumption II is implicit",
+                    "Neither assumption I nor II is implicit",
+                    "Either assumption I or II is implicit"
+                ],
+                correctAnswer: 3,
+                reasoning: "Both assumptions are implicit. The company must believe customers will accept the model (I) and that it will benefit the business financially (II)."
+            },
+            {
+                statement: "The hospital has implemented a new electronic health record system.",
+                assumption1: "The previous system was inefficient or outdated.",
+                assumption2: "The new system will improve patient care and operational efficiency.",
+                options: [
+                    "Only assumption I is implicit",
+                    "Only assumption II is implicit",
+                    "Neither assumption I nor II is implicit",
+                    "Either assumption I or II is implicit"
+                ],
+                correctAnswer: 3,
+                reasoning: "Both assumptions are implicit. The hospital wouldn't implement a new system unless the old one was problematic (I) and the new one promised improvements (II)."
+            },
+            {
+                statement: "The university has made internships mandatory for all undergraduate degrees.",
+                assumption1: "Practical experience enhances the value of academic education.",
+                assumption2: "Employers value internship experience when hiring graduates.",
+                options: [
+                    "Only assumption I is implicit",
+                    "Only assumption II is implicit",
+                    "Neither assumption I nor II is implicit",
+                    "Either assumption I or II is implicit"
+                ],
+                correctAnswer: 3,
+                reasoning: "Both assumptions are implicit. The university must believe internships add educational value (I) and improve employment prospects (II) for the requirement to be justified."
+            },
+            {
+                statement: "The retail chain has eliminated all single-use plastics from its packaging.",
+                assumption1: "Customers are concerned about environmental issues and will support this change.",
+                assumption2: "Alternative packaging materials are available at reasonable cost.",
+                options: [
+                    "Only assumption I is implicit",
+                    "Only assumption II is implicit",
+                    "Neither assumption I nor II is implicit",
+                    "Either assumption I or II is implicit"
+                ],
+                correctAnswer: 3,
+                reasoning: "Both assumptions are implicit. The company must believe customers will respond positively (I) and that alternatives are viable (II) for the change to make business sense."
+            },
+            {
+                statement: "The company has decided to hire a Chief Diversity Officer.",
+                assumption1: "The company has issues with diversity and inclusion that need addressing.",
+                assumption2: "A dedicated executive position will effectively improve diversity outcomes.",
+                options: [
+                    "Only assumption I is implicit",
+                    "Only assumption II is implicit",
+                    "Neither assumption I nor II is implicit",
+                    "Either assumption I or II is implicit"
+                ],
+                correctAnswer: 3,
+                reasoning: "Both assumptions are implicit. The company must believe there are diversity issues (I) and that this position will help (II) for the hire to be justified."
+            },
+            {
+                statement: "The government has increased the minimum wage by 15%.",
+                assumption1: "The current minimum wage is insufficient for basic living expenses.",
+                assumption2: "The increase will not lead to significant job losses.",
+                options: [
+                    "Only assumption I is implicit",
+                    "Only assumption II is implicit",
+                    "Neither assumption I nor II is implicit",
+                    "Either assumption I or II is implicit"
+                ],
+                correctAnswer: 3,
+                reasoning: "Both assumptions are implicit. The government must believe the current wage is too low (I) and that the economy can absorb the increase without major job losses (II)."
+            },
+            {
+                statement: "The school district has extended the school day by one hour.",
+                assumption1: "Additional instructional time will improve student learning outcomes.",
+                assumption2: "The benefits of extended time outweigh the additional costs.",
+                options: [
+                    "Only assumption I is implicit",
+                    "Only assumption II is implicit",
+                    "Neither assumption I nor II is implicit",
+                    "Either assumption I or II is implicit"
+                ],
+                correctAnswer: 3,
+                reasoning: "Both assumptions are implicit. The district must believe more time helps learning (I) and that the benefits justify the costs (II) for the extension to make sense."
+            },
+            {
+                statement: "The company will require all managers to undergo leadership training.",
+                assumption1: "The current leadership skills of managers need improvement.",
+                assumption2: "The training program will effectively develop leadership capabilities.",
+                options: [
+                    "Only assumption I is implicit",
+                    "Only assumption II is implicit",
+                    "Neither assumption I nor II is implicit",
+                    "Either assumption I or II is implicit"
+                ],
+                correctAnswer: 3,
+                reasoning: "Both assumptions are implicit. The company must believe there's a need for improvement (I) and that training will address it (II) for the requirement to be justified."
+            },
+            {
+                statement: "The city has implemented congestion pricing for vehicles entering the downtown area.",
+                assumption1: "Traffic congestion in the downtown area is a significant problem.",
+                assumption2: "The pricing will effectively reduce the number of vehicles entering the zone.",
+                options: [
+                    "Only assumption I is implicit",
+                    "Only assumption II is implicit",
+                    "Neither assumption I nor II is implicit",
+                    "Either assumption I or II is implicit"
+                ],
+                correctAnswer: 3,
+                reasoning: "Both assumptions are implicit. The city must believe there's a congestion problem (I) and that pricing will help reduce it (II) for the policy to be implemented."
+            },
+            {
+                statement: "The university has eliminated all standardized test requirements for admissions.",
+                assumption1: "Standardized tests are not good predictors of academic success.",
+                assumption2: "The elimination will increase diversity in the student body.",
+                options: [
+                    "Only assumption I is implicit",
+                    "Only assumption II is implicit",
+                    "Neither assumption I nor II is implicit",
+                    "Either assumption I or II is implicit"
+                ],
+                correctAnswer: 0,
+                reasoning: "Assumption I is implicit because if tests were good predictors, the university wouldn't eliminate them. Assumption II might be a hoped-for outcome but isn't necessary for the decision."
+            },
+            {
+                statement: "The company has decided to open its first international office in Singapore.",
+                assumption1: "Singapore offers favorable business conditions for expansion.",
+                assumption2: "There is market potential for the company's products/services in Singapore.",
+                options: [
+                    "Only assumption I is implicit",
+                    "Only assumption II is implicit",
+                    "Neither assumption I nor II is implicit",
+                    "Either assumption I or II is implicit"
+                ],
+                correctAnswer: 3,
+                reasoning: "Both assumptions are implicit. The company must believe Singapore has good business conditions (I) and market potential (II) for the expansion decision."
+            },
+            {
+                statement: "The hospital has introduced a 24/7 telemedicine service.",
+                assumption1: "There is patient demand for after-hours medical consultations.",
+                assumption2: "Telemedicine can effectively address many medical concerns remotely.",
+                options: [
+                    "Only assumption I is implicit",
+                    "Only assumption II is implicit",
+                    "Neither assumption I nor II is implicit",
+                    "Either assumption I or II is implicit"
+                ],
+                correctAnswer: 3,
+                reasoning: "Both assumptions are implicit. The hospital must believe there's demand for after-hours care (I) and that telemedicine can meet this need effectively (II)."
+            },
+            {
+                statement: "The retail store has introduced a 'buy online, pickup in store' option.",
+                assumption1: "Customers want the convenience of online shopping with immediate pickup.",
+                assumption2: "The store has the operational capacity to handle online orders for in-store pickup.",
+                options: [
+                    "Only assumption I is implicit",
+                    "Only assumption II is implicit",
+                    "Neither assumption I nor II is implicit",
+                    "Either assumption I or II is implicit"
+                ],
+                correctAnswer: 3,
+                reasoning: "Both assumptions are implicit. The store must believe customers want this service (I) and that it can operationally deliver it (II)."
+            },
+            {
+                statement: "The company will phase out all fossil fuel vehicles from its fleet by 2030.",
+                assumption1: "Electric vehicle technology will be sufficiently advanced and affordable by 2030.",
+                assumption2: "The environmental benefits justify the transition costs.",
+                options: [
+                    "Only assumption I is implicit",
+                    "Only assumption II is implicit",
+                    "Neither assumption I nor II is implicit",
+                    "Either assumption I or II is implicit"
+                ],
+                correctAnswer: 3,
+                reasoning: "Both assumptions are implicit. The company must believe EVs will be viable (I) and that the transition is worthwhile (II) for the plan to make sense."
+            },
+            {
+                statement: "The school has banned smartphones during school hours.",
+                assumption1: "Smartphone use during school negatively impacts learning.",
+                assumption2: "Students will comply with the ban despite potential resistance.",
+                options: [
+                    "Only assumption I is implicit",
+                    "Only assumption II is implicit",
+                    "Either assumption I or II is implicit",
+                    "Neither assumption I nor II is implicit"
+                ],
+                correctAnswer: 0,
+                reasoning: "Assumption I is implicit because if phones didn't harm learning, there'd be no reason to ban them. Assumption II might be hoped for but isn't necessary - the school might implement the ban regardless of compliance levels."
+            },
+            {
+                statement: "The company has decided to acquire a smaller competitor.",
+                assumption1: "The acquisition will create synergies that justify the purchase price.",
+                assumption2: "Integrating the two companies will not present insurmountable challenges.",
+                options: [
+                    "Only assumption I is implicit",
+                    "Only assumption II is implicit",
+                    "Neither assumption I nor II is implicit",
+                    "Either assumption I or II is implicit"
+                ],
+                correctAnswer: 3,
+                reasoning: "Both assumptions are implicit. The company must believe the acquisition makes financial sense (I) and that integration is feasible (II) for the decision to proceed."
+            },
+            {
+                statement: "The city has installed free public Wi-Fi in all parks and public spaces.",
+                assumption1: "Internet access is increasingly essential for daily life.",
+                assumption2: "The public benefits of free Wi-Fi justify the installation and maintenance costs.",
+                options: [
+                    "Only assumption I is implicit",
+                    "Only assumption II is implicit",
+                    "Neither assumption I nor II is implicit",
+                    "Either assumption I or II is implicit"
+                ],
+                correctAnswer: 3,
+                reasoning: "Both assumptions are implicit. The city must believe Wi-Fi is important (I) and that the benefits outweigh the costs (II) for the installation to be justified."
+            },
+            {
+                statement: "The university has created a new department focused on climate change studies.",
+                assumption1: "Climate change is an important area that merits dedicated academic attention.",
+                assumption2: "There is student and faculty interest in climate change studies.",
+                options: [
+                    "Only assumption I is implicit",
+                    "Only assumption II is implicit",
+                    "Neither assumption I nor II is implicit",
+                    "Either assumption I or II is implicit"
+                ],
+                correctAnswer: 3,
+                reasoning: "Both assumptions are implicit. The university must believe the topic is important (I) and that there's interest in studying it (II) for the new department to be viable."
+            },
+            {
+                statement: "The company will allow employees to take 'mental health days' in addition to regular sick leave.",
+                assumption1: "Mental health is as important as physical health for employee wellbeing.",
+                assumption2: "Employees will use these days responsibly and not abuse the policy.",
+                options: [
+                    "Only assumption I is implicit",
+                    "Only assumption II is implicit",
+                    "Either assumption I or II is implicit",
+                    "Neither assumption I nor II is implicit"
+                ],
+                correctAnswer: 0,
+                reasoning: "Assumption I is implicit because creating special mental health days indicates the company values mental health. Assumption II might be hoped for but isn't necessary - the company might implement the policy regardless of potential abuse."
+            },
+            {
+                statement: "The museum has digitized its entire collection and made it available online.",
+                assumption1: "Digital access will increase the museum's reach and impact.",
+                assumption2: "The digital experience provides meaningful value even without physical presence.",
+                options: [
+                    "Only assumption I is implicit",
+                    "Only assumption II is implicit",
+                    "Neither assumption I nor II is implicit",
+                    "Either assumption I or II is implicit"
+                ],
+                correctAnswer: 3,
+                reasoning: "Both assumptions are implicit. The museum must believe digital access expands reach (I) and provides value (II) for the digitization effort to be worthwhile."
+            },
+            {
+                statement: "The company has implemented a four-day work week trial for six months.",
+                assumption1: "The potential benefits of a shorter work week outweigh the risks.",
+                assumption2: "A six-month trial is sufficient to evaluate the impact of this change.",
+                options: [
+                    "Only assumption I is implicit",
+                    "Only assumption II is implicit",
+                    "Neither assumption I nor II is implicit",
+                    "Either assumption I or II is implicit"
+                ],
+                correctAnswer: 3,
+                reasoning: "Both assumptions are implicit. The company must believe the trial is worth attempting (I) and that six months is enough time to assess it (II)."
+            },
+            {
+                statement: "The school has replaced traditional textbooks with digital learning platforms.",
+                assumption1: "Digital platforms offer educational advantages over traditional textbooks.",
+                assumption2: "All students have reliable access to the necessary technology.",
+                options: [
+                    "Only assumption I is implicit",
+                    "Only assumption II is implicit",
+                    "Neither assumption I nor II is implicit",
+                    "Either assumption I or II is implicit"
+                ],
+                correctAnswer: 3,
+                reasoning: "Both assumptions are implicit. The school must believe digital platforms are better (I) and that access issues are addressed (II) for the transition to be equitable and effective."
+            },
+            {
+                statement: "The city has converted a major downtown street into a pedestrian-only zone.",
+                assumption1: "The benefits to pedestrians and local businesses outweigh the inconvenience to drivers.",
+                assumption2: "Alternative transportation options are available for those affected.",
+                options: [
+                    "Only assumption I is implicit",
+                    "Only assumption II is implicit",
+                    "Neither assumption I nor II is implicit",
+                    "Either assumption I or II is implicit"
+                ],
+                correctAnswer: 3,
+                reasoning: "Both assumptions are implicit. The city must believe the pedestrian zone creates net benefits (I) and that alternatives exist for displaced traffic (II)."
+            },
+            {
+                statement: "The company has eliminated all non-essential business travel.",
+                assumption1: "Virtual meetings can effectively replace much business travel.",
+                assumption2: "The cost savings and environmental benefits justify the reduction in face-to-face interaction.",
+                options: [
+                    "Only assumption I is implicit",
+                    "Only assumption II is implicit",
+                    "Neither assumption I nor II is implicit",
+                    "Either assumption I or II is implicit"
+                ],
+                correctAnswer: 3,
+                reasoning: "Both assumptions are implicit. The company must believe virtual options work (I) and that the benefits outweigh the drawbacks (II) for the policy to make sense."
+            },
+            {
+                statement: "The university has made financial literacy courses mandatory for all students.",
+                assumption1: "Many students lack basic financial management skills.",
+                assumption2: "Financial literacy is an essential life skill that complements academic education.",
+                options: [
+                    "Only assumption I is implicit",
+                    "Only assumption II is implicit",
+                    "Neither assumption I nor II is implicit",
+                    "Either assumption I or II is implicit"
+                ],
+                correctAnswer: 3,
+                reasoning: "Both assumptions are implicit. The university must believe there's a skills gap (I) and that financial literacy is important (II) for the requirement to be justified."
+            },
+            {
+                statement: "The retail chain has implemented dynamic pricing that changes based on demand.",
+                assumption1: "Customers will accept price fluctuations for popular items.",
+                assumption2: "The increased revenue from peak times will outweigh any customer dissatisfaction.",
+                options: [
+                    "Only assumption I is implicit",
+                    "Only assumption II is implicit",
+                    "Neither assumption I nor II is implicit",
+                    "Either assumption I or II is implicit"
+                ],
+                correctAnswer: 3,
+                reasoning: "Both assumptions are implicit. The retailer must believe customers will tolerate the pricing (I) and that the financial benefits outweigh any negatives (II)."
+            },
+            {
+                statement: "The company has decided to share its diversity statistics publicly each year.",
+                assumption1: "Transparency will encourage accountability and improvement.",
+                assumption2: "Stakeholders (investors, customers, employees) care about diversity metrics.",
+                options: [
+                    "Only assumption I is implicit",
+                    "Only assumption II is implicit",
+                    "Neither assumption I nor II is implicit",
+                    "Either assumption I or II is implicit"
+                ],
+                correctAnswer: 3,
+                reasoning: "Both assumptions are implicit. The company must believe transparency drives improvement (I) and that stakeholders value this information (II) for public reporting to be worthwhile."
+            },
+            {
+                statement: "The school has introduced a 'no homework' policy for weekends.",
+                assumption1: "Weekend homework does not significantly contribute to learning outcomes.",
+                assumption2: "Students need unstructured time for rest, family, and personal development.",
+                options: [
+                    "Only assumption I is implicit",
+                    "Only assumption II is implicit",
+                    "Neither assumption I nor II is implicit",
+                    "Either assumption I or II is implicit"
+                ],
+                correctAnswer: 3,
+                reasoning: "Both assumptions are implicit. The school must believe weekend homework isn't essential for learning (I) and that free time has important benefits (II) for the policy to be justified."
+            },
+            {
+                statement: "The company has created an internal platform for employees to propose and discuss new ideas.",
+                assumption1: "Employees have valuable ideas that are not being captured through existing channels.",
+                assumption2: "A structured platform will encourage more innovation and engagement.",
+                options: [
+                    "Only assumption I is implicit",
+                    "Only assumption II is implicit",
+                    "Neither assumption I nor II is implicit",
+                    "Either assumption I or II is implicit"
+                ],
+                correctAnswer: 3,
+                reasoning: "Both assumptions are implicit. The company must believe there are untapped ideas (I) and that this platform will help capture them (II) for the initiative to make sense."
+            },
+            {
+                statement: "The city has implemented a universal basic income pilot program.",
+                assumption1: "Traditional social welfare programs are insufficient or inefficient.",
+                assumption2: "Providing direct cash assistance will improve outcomes for recipients.",
+                options: [
+                    "Only assumption I is implicit",
+                    "Only assumption II is implicit",
+                    "Neither assumption I nor II is implicit",
+                    "Either assumption I or II is implicit"
+                ],
+                correctAnswer: 3,
+                reasoning: "Both assumptions are implicit. The city must believe current systems are lacking (I) and that UBI will be better (II) for the pilot to be justified."
+            },
+            {
+                statement: "The university has eliminated all prerequisites for advanced courses.",
+                assumption1: "Prerequisites are unnecessary barriers that limit student choice and progression.",
+                assumption2: "Students are capable of self-assessing their readiness for advanced coursework.",
+                options: [
+                    "Only assumption I is implicit",
+                    "Only assumption II is implicit",
+                    "Neither assumption I nor II is implicit",
+                    "Either assumption I or II is implicit"
+                ],
+                correctAnswer: 3,
+                reasoning: "Both assumptions are implicit. The university must believe prerequisites are problematic (I) and that students can manage their own progression (II) for the elimination to make sense."
+            },
+            {
+                statement: "The company will match all employee charitable donations dollar-for-dollar.",
+                assumption1: "Employees are more likely to donate if their contributions are matched.",
+                assumption2: "Supporting employee philanthropy aligns with company values and culture.",
+                options: [
+                    "Only assumption I is implicit",
+                    "Only assumption II is implicit",
+                    "Neither assumption I nor II is implicit",
+                    "Either assumption I or II is implicit"
+                ],
+                correctAnswer: 3,
+                reasoning: "Both assumptions are implicit. The company must believe matching encourages giving (I) and that philanthropy fits their culture (II) for the program to be implemented."
+            },
+            {
+                statement: "The hospital has implemented a same-day appointment system for all non-emergency visits.",
+                assumption1: "Long wait times for appointments are a significant patient concern.",
+                assumption2: "The clinic has sufficient capacity to handle unpredictable daily demand.",
+                options: [
+                    "Only assumption I is implicit",
+                    "Only assumption II is implicit",
+                    "Neither assumption I nor II is implicit",
+                    "Either assumption I or II is implicit"
+                ],
+                correctAnswer: 3,
+                reasoning: "Both assumptions are implicit. The hospital must believe wait times are problematic (I) and that it can manage same-day scheduling (II) for the system to work."
+            },
+            {
+                statement: "The company has decided to become carbon neutral by 2025.",
+                assumption1: "The costs of achieving carbon neutrality are manageable and justified.",
+                assumption2: "Carbon neutrality provides competitive advantages that offset implementation costs.",
+                options: [
+                    "Only assumption I is implicit",
+                    "Only assumption II is implicit",
+                    "Neither assumption I nor II is implicit",
+                    "Either assumption I or II is implicit"
+                ],
+                correctAnswer: 0,
+                reasoning: "Assumption I is implicit because the company wouldn't set this goal if the costs were prohibitive. Assumption II might be true but isn't necessary - the company might have other reasons like regulatory compliance or ethical commitment."
+            },
+            {
+                statement: "The school has replaced letter grades with competency-based assessments.",
+                assumption1: "Traditional grading does not accurately reflect student learning and growth.",
+                assumption2: "Competency-based assessment provides more meaningful feedback for students.",
+                options: [
+                    "Only assumption I is implicit",
+                    "Only assumption II is implicit",
+                    "Neither assumption I nor II is implicit",
+                    "Either assumption I or II is implicit"
+                ],
+                correctAnswer: 3,
+                reasoning: "Both assumptions are implicit. The school must believe traditional grading is flawed (I) and that the new system is better (II) for the change to be justified."
+            },
+            {
+                statement: "The company has implemented unlimited paid time off for all employees.",
+                assumption1: "Employees will not abuse the policy and take excessive time off.",
+                assumption2: "The trust and flexibility will improve morale and productivity.",
+                options: [
+                    "Only assumption I is implicit",
+                    "Only assumption II is implicit",
+                    "Neither assumption I nor II is implicit",
+                    "Either assumption I or II is implicit"
+                ],
+                correctAnswer: 3,
+                reasoning: "Both assumptions are implicit. The company must believe employees will use the policy responsibly (I) and that it will have positive effects (II) for unlimited PTO to make business sense."
+            },
+            {
+                statement: "The city has banned all fossil fuel vehicles from the city center during peak hours.",
+                assumption1: "Vehicle emissions are a significant contributor to air pollution in the city center.",
+                assumption2: "The ban will effectively reduce pollution levels during critical times.",
+                options: [
+                    "Only assumption I is implicit",
+                    "Only assumption II is implicit",
+                    "Neither assumption I nor II is implicit",
+                    "Either assumption I or II is implicit"
+                ],
+                correctAnswer: 3,
+                reasoning: "Both assumptions are implicit. The city must believe there's a pollution problem (I) and that the ban will help (II) for the policy to be implemented."
+            },
+            {
+                statement: "The university has made meditation and mindfulness sessions available to all students.",
+                assumption1: "Students face significant stress and mental health challenges.",
+                assumption2: "Meditation and mindfulness can effectively help manage student stress.",
+                options: [
+                    "Only assumption I is implicit",
+                    "Only assumption II is implicit",
+                    "Neither assumption I nor II is implicit",
+                    "Either assumption I or II is implicit"
+                ],
+                correctAnswer: 3,
+                reasoning: "Both assumptions are implicit. The university must believe students need stress support (I) and that these methods are effective (II) for offering the sessions."
+            },
+            {
+                statement: "The company has eliminated all individual offices in favor of open workspace.",
+                assumption1: "Increased collaboration and communication outweigh the loss of privacy.",
+                assumption2: "The cost savings from reduced space requirements justify the change.",
+                options: [
+                    "Only assumption I is implicit",
+                    "Only assumption II is implicit",
+                    "Neither assumption I nor II is implicit",
+                    "Either assumption I or II is implicit"
+                ],
+                correctAnswer: 0,
+                reasoning: "Assumption I is implicit because if collaboration didn't increase, there'd be no benefit to offset the privacy loss. Assumption II might be true but isn't necessary - the primary reason could be cultural rather than financial."
+            },
+            {
+                statement: "The school has introduced a program where students teach certain classes to their peers.",
+                assumption1: "Teaching concepts to others deepens the teacher's own understanding.",
+                assumption2: "Students can sometimes explain concepts in more accessible ways than teachers.",
+                options: [
+                    "Only assumption I is implicit",
+                    "Only assumption II is implicit",
+                    "Neither assumption I nor II is implicit",
+                    "Either assumption I or II is implicit"
+                ],
+                correctAnswer: 3,
+                reasoning: "Both assumptions are implicit. The school must believe peer teaching benefits both the teacher (I) and the learners (II) for the program to be educationally sound."
+            },
+            {
+                statement: "The company has decided to publish its complete salary structure internally.",
+                assumption1: "Transparency will help address pay inequities and build trust.",
+                assumption2: "The current salary structure is fair and defensible when made public.",
+                options: [
+                    "Only assumption I is implicit",
+                    "Only assumption II is implicit",
+                    "Neither assumption I nor II is implicit",
+                    "Either assumption I or II is implicit"
+                ],
+                correctAnswer: 3,
+                reasoning: "Both assumptions are implicit. The company must believe transparency has benefits (I) and that its pay structure can withstand scrutiny (II) for the policy to be implemented."
+            }
+        ];
+
+        // Constants
+        const QUIZ_ACCESS_CODE = "PreMium-A-12345";
+        const DEV_ACCESS_CODE = "Dev-PDA-001";
+        const ACADEMY_NAME = "WHITE COAT WARRIORS ";
+        const QUIZ_SUBJECT = "Logical Reasoning ";
+        const WEBSITE_LINK = "https://premiumdoctoracademy.com";
+        const WHATSAPP_CONTACT = "03287743851";
+        const WHATSAPP_COMMUNITY = "https://whatsapp.com/channel/0029VaFCIU6EquiOlXWcNR1X";
+        const TIME_PER_MCQ = 60;
+        const MARK_PER_MCQ = 1;
+        const NEGATIVE_MARKING = 0;
+
+        // Global state variables
+        let currentQuizId = 'WCW-LR-03';
+        let quizData = quizData_WCW_LR_03;
+        let currentQuestion = 0;
+        let userAnswers = Array(quizData.length).fill(null);
+        let timeLeft;
+        let questionTimeLeft;
+        let totalTimeInterval;
+        let questionTimeInterval;
+        let studentData = {};
+        let studentAccessCode = "";
+
+        // DOM elements
+        const questionNavEl = document.getElementById('question-nav');
+        const questionTextEl = document.getElementById('question-text');
+        const optionsContainerEl = document.getElementById('options-container');
+        const reasoningEl = document.getElementById('reasoning');
+        const reasoningTextEl = document.getElementById('reasoning-text');
+        const quizTitleEl = document.getElementById('quiz-title');
+        const quizSubjectEl = document.getElementById('quiz-subject');
+        const perMcqTimeEl = document.getElementById('per-mcq-time');
+        const totalTimerEl = document.getElementById('timer');
+        const questionTimerEl = document.getElementById('question-timer');
+        const quizProgressEl = document.getElementById('quiz-progress');
+        const studentInfoTable = document.getElementById('student-info-table');
+        const quizResultsTable = document.getElementById('quiz-results-table');
+        const allMcqsList = document.getElementById('all-mcqs-list');
+        const devPasswordInput = document.getElementById('developerPassword');
+        const devErrorBox = document.getElementById('dev-error-box');
+        const quizAccessCodeInput = document.getElementById('quizAccessCode');
+        const quizAccessErrorBox = document.getElementById('quiz-error-box');
+        const toggleDevPasswordIcon = document.getElementById('toggleDeveloperPassword');
+        const toggleQuizCodeIcon = document.getElementById('toggleQuizAccessCode');
+        const websiteLinkEl = document.getElementById('website-link');
+        const whatsappContactLinkEl = document.getElementById('whatsapp-contact-link');
+        const whatsappCommunityLinkEl = document.getElementById('whatsapp-community-link');
+        const reasoningBtn = document.getElementById('reasoning-btn');
+        const quizNotificationEl = document.getElementById('quiz-notification');
+        const notificationTitleEl = document.getElementById('notification-title');
+        const notificationMessageEl = document.getElementById('notification-message');
+        const notificationYesBtn = document.getElementById('notification-yes');
+        const notificationNoBtn = document.getElementById('notification-no');
+        const correctCountEl = document.getElementById('correct-count');
+        const incorrectCountEl = document.getElementById('incorrect-count');
+        const unansweredCountEl = document.getElementById('unanswered-count');
+        const performanceFillEl = document.getElementById('performance-fill');
+
+        /**
+         * @description Sends data to the Google Apps Script endpoint.
+         * @param {object} data - The payload containing type ('registration' or 'quiz_result') and data.
+         */
+        function sendDataToSheet(data) {
+            if (!SHEET_SCRIPT_URL || SHEET_SCRIPT_URL.includes('YOUR_DEPLOYED_WEB_APP_URL')) {
+                console.error('SHEET_SCRIPT_URL is not configured. Data not sent to Google Sheet.');
+                return Promise.resolve({ success: false, message: 'Script URL not configured.' });
+            }
+
+            return fetch(SHEET_SCRIPT_URL, {
+                method: 'POST',
+                // 'no-cors' is necessary for Apps Script to accept cross-origin POST requests from a web page
+                mode: 'no-cors',
+                cache: 'no-cache',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data)
+            })
+            .then(response => {
+                // Cannot read response body with 'no-cors', assume request was sent successfully
+                return { success: true, message: 'Request sent to Google Script.' };
+            })
+            .catch(error => {
+                console.error('Sheet Data Send Error:', error);
+                return { success: false, message: 'Failed to send request to Google Script.' };
+            });
+        }
+
+        // Initialization
+        document.addEventListener('DOMContentLoaded', () => {
+            const storedStudentData = localStorage.getItem('studentData');
+            if (storedStudentData) {
+                studentData = JSON.parse(storedStudentData);
+                document.getElementById('studentName').value = studentData['Student Name'] || '';
+                document.getElementById('fatherName').value = studentData['Father Name'] || '';
+                document.getElementById('email').value = studentData['Email'] || '';
+                document.getElementById('mobile').value = studentData['Mobile'] || '';
+                document.getElementById('city').value = studentData['City'] || '';
+            }
+            const storedCode = localStorage.getItem('studentAccessCode');
+            if (storedCode) {
+                studentAccessCode = storedCode;
+            }
+            
+            showPage('signin-page');
+            
+            if (toggleDevPasswordIcon) toggleDevPasswordIcon.addEventListener('click', () => togglePasswordVisibility('developerPassword', 'toggleDeveloperPassword'));
+            if (toggleQuizCodeIcon) toggleQuizCodeIcon.addEventListener('click', () => togglePasswordVisibility('quizAccessCode', 'toggleQuizAccessCode'));
+        });
+
+        function showQuizNotification(title, message, type = 'info') {
+            const allowedNotifications = ['Registration Successful', 'Access Granted', 
+                                         'Quiz Completed!', 'Quiz Reset', 'Registration Error', 'Submission Error', 'Registration Warning'];
+            
+            if (!allowedNotifications.includes(title)) {
+                return;
+            }
+            
+            notificationTitleEl.textContent = title;
+            notificationMessageEl.textContent = message;
+            
+            quizNotificationEl.classList.remove('warning', 'error');
+            
+            if (type === 'warning') {
+                quizNotificationEl.classList.add('warning');
+            } else if (type === 'error') {
+                quizNotificationEl.classList.add('error');
+            }
+            
+            quizNotificationEl.classList.add('show');
+            
+            setTimeout(() => {
+                if (quizNotificationEl.classList.contains('show')) {
+                    hideQuizNotification();
+                }
+            }, 5000);
+        }
+
+        function hideQuizNotification() {
+            quizNotificationEl.classList.remove('show');
+        }
+
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            document.querySelectorAll('.error-box, .success-box').forEach(el => el.style.display = 'none');
+        }
+
+        function togglePasswordVisibility(inputID, iconID) {
+            const passwordInput = document.getElementById(inputID);
+            const toggleIcon = document.getElementById(iconID);
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.classList.remove('fa-eye-slash');
+                toggleIcon.classList.add('fa-eye');
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.classList.remove('fa-eye');
+                toggleIcon.classList.add('fa-eye-slash');
+            }
+        }
+
+        function showQuizAccessForm() {
+            document.getElementById('quiz-access-form').style.display = 'flex';
+            document.getElementById('developer-access-form').style.display = 'none';
+        }
+
+        function showDeveloperAccessForm() {
+            document.getElementById('developer-access-form').style.display = 'flex';
+            document.getElementById('quiz-access-form').style.display = 'none';
+        }
+
+        function showRegistrationPage() {
+            showPage('registration-page');
+        }
+
+        // Registration Handler
+        function generateAccessCode(studentName, fatherName) {
+            const studentInitials = studentName.split(' ').map(n => n[0]).join('').toUpperCase();
+            const fatherInitials = fatherName.split(' ').map(n => n[0]).join('').toUpperCase();
+            const uniqueId = Math.random().toString(36).substring(2, 7).toUpperCase();
+
+            return `${ACADEMY_NAME.replace(/\s+/g, '-')}-${studentInitials}${fatherInitials}-${uniqueId}`;
+        }
+
+        function handleRegistration() {
+            const sName = document.getElementById('studentName').value.trim();
+            const fName = document.getElementById('fatherName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const mobile = document.getElementById('mobile').value.trim();
+            const city = document.getElementById('city').value.trim();
+            
+            if (!sName || !fName || !email || !mobile || !city) {
+                showQuizNotification('Registration Error', 'Please fill in all the registration details.', 'error');
+                return;
+            }
+            
+            // Generate access code
+            const generatedCode = generateAccessCode(sName, fName);
+            studentAccessCode = generatedCode;
+
+            studentData = {
+                'Student Name': sName,
+                'Father Name': fName,
+                'Email': email,
+                'Mobile': mobile,
+                'City': city
+            };
+
+            // --- NEW: SEND REGISTRATION DATA TO GOOGLE SHEET ---
+            const registrationDataToSend = {
+                type: 'registration',
+                accessCode: generatedCode,
+                studentName: sName,
+                fatherName: fName,
+                email: email,
+                mobile: mobile,
+                city: city
+            };
+            
+            sendDataToSheet(registrationDataToSend)
+                .then(response => {
+                    console.log('Sheet Registration Response:', response);
+                    showQuizNotification('Registration Successful', `Your code: ${generatedCode}. Data submitted to sheet.`, 'info');
+                })
+                .catch(error => {
+                    console.error('Sheet Registration Error:', error);
+                    showQuizNotification('Registration Warning', `Registration saved locally, but sheet submission failed.`, 'warning');
+                });
+            // ----------------------------------------------------
+            
+            // Store data locally
+            localStorage.setItem('studentAccessCode', generatedCode);
+            localStorage.setItem('studentData', JSON.stringify(studentData));
+            
+            const registrations = JSON.parse(localStorage.getItem('wcwRegistrations') || '[]');
+            registrations.push({
+                ...studentData,
+                accessCode: generatedCode,
+                timestamp: new Date().toISOString()
+            });
+            localStorage.setItem('wcwRegistrations', JSON.stringify(registrations));
+            
+            
+            // Start the quiz after registration
+            startQuiz('WCW-LR-03', 'Student', generatedCode);
+        }
+
+        // Quiz Access Handler
+        function checkDeveloperPassword() {
+            devErrorBox.style.display = 'none';
+            if (devPasswordInput.value === DEV_ACCESS_CODE) {
+                showQuizNotification('Access Granted', 'Welcome! You have successfully logged in as a developer.', 'info');
+                startQuiz('WCW-LR-03', 'Developer', DEV_ACCESS_CODE);
+            } else {
+                devErrorBox.style.display = 'block';
+            }
+        }
+
+        function accessQuiz(inputCode) {
+            const errorBox = document.getElementById('quiz-error-box');
+            errorBox.style.display = 'none';
+            
+            const storedStudentCode = localStorage.getItem('studentAccessCode');
+            
+            if (inputCode === QUIZ_ACCESS_CODE || inputCode === DEV_ACCESS_CODE || inputCode === storedStudentCode) {
+                showQuizNotification('Access Granted', 'Welcome! You can now start the quiz.', 'info');
+                startQuiz('WCW-LR-03', 'Student', inputCode);
+            } else {
+                errorBox.style.display = 'block';
+            }
+        }
+
+        function startQuiz(quizId, userType, code) {
+            currentQuizId = quizId;
+            quizData = quizData_WCW_LR_03;
+            
+            // Always start fresh - no progress restoration
+            currentQuestion = 0;
+            userAnswers = Array(quizData.length).fill(null);
+            
+            timeLeft = quizData.length * TIME_PER_MCQ;
+            questionTimeLeft = TIME_PER_MCQ;
+            
+            localStorage.setItem('lastAccessCode', code);
+
+            showPage('quiz-page');
+            initQuiz();
+        }
+
+        // Quiz Logic
+        function initQuiz() {
+            quizSubjectEl.textContent = QUIZ_SUBJECT;
+            perMcqTimeEl.textContent = Math.floor(TIME_PER_MCQ / 60);
+            
+            websiteLinkEl.href = WEBSITE_LINK;
+            whatsappContactLinkEl.href = 'https://wa.me/' + WHATSAPP_CONTACT;
+            whatsappCommunityLinkEl.href = WHATSAPP_COMMUNITY;
+            
+            quizTitleEl.textContent = `Test - ID: ${currentQuizId}`;
+            renderQuestionNav();
+            renderQuestion();
+
+            if (totalTimeInterval) clearInterval(totalTimeInterval);
+            if (questionTimeInterval) clearInterval(questionTimeInterval);
+            
+            totalTimeInterval = setInterval(updateTotalTimer, 1000);
+            questionTimeInterval = setInterval(updateQuestionTimer, 1000);
+        }
+
+        function updateTotalTimer() {
+            if (timeLeft > 0) {
+                timeLeft--;
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                totalTimerEl.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            } else {
+                clearInterval(totalTimeInterval);
+                submitTest(true);
+            }
+        }
+
+        function updateQuestionTimer() {
+            if (questionTimeLeft > 0) {
+                questionTimeLeft--;
+                questionTimerEl.textContent = `${questionTimeLeft}`;
+            } else {
+                questionTimeLeft = TIME_PER_MCQ;
+                navigateQuestion('next');
+            }
+        }
+
+        function renderQuestionNav() {
+            questionNavEl.innerHTML = '';
+            quizData.forEach((_, index) => {
+                const navItem = document.createElement('div');
+                navItem.classList.add('question-nav-item');
+                navItem.textContent = index + 1;
+                navItem.onclick = () => navigateQuestion(index);
+                
+                if (index === currentQuestion) {
+                    navItem.classList.add('current');
+                } else if (userAnswers[index] !== null) {
+                    navItem.classList.add('solved');
+                } else if (userAnswers.slice(0, index).some(ans => ans !== null) || index < currentQuestion) {
+                     navItem.classList.add('visited');
+                }
+                
+                questionNavEl.appendChild(navItem);
+            });
+            updateProgressBar();
+        }
+
+        function updateProgressBar() {
+            const solvedCount = userAnswers.filter(answer => answer !== null).length;
+            const progress = (solvedCount / quizData.length) * 100;
+            quizProgressEl.style.width = `${progress}%`;
+        }
+
+        function renderQuestion() {
+            reasoningEl.style.display = 'none';
+            reasoningBtn.classList.add('disabled');
+            const question = quizData[currentQuestion];
+            
+            // Format the question with statement and assumptions on separate lines
+            let questionHTML = `
+                <div class="statement"><strong>Statement:</strong> ${question.statement}</div>
+                <div class="assumption"><strong>Assumption I:</strong> ${question.assumption1}</div>
+                <div class="assumption"><strong>Assumption II:</strong> ${question.assumption2}</div>
+            `;
+            questionTextEl.innerHTML = questionHTML;
+            
+            optionsContainerEl.innerHTML = '';
+            question.options.forEach((option, index) => {
+                const optionEl = document.createElement('div');
+                optionEl.classList.add('option');
+                optionEl.textContent = option;
+                
+                const isAnswered = userAnswers[currentQuestion] !== null;
+
+                if (!isAnswered) {
+                    optionEl.onclick = () => selectOption(index);
+                } else {
+                    if (index === question.correctAnswer) {
+                        optionEl.classList.add('correct');
+                    } else if (index === userAnswers[currentQuestion]) {
+                        optionEl.classList.add('incorrect');
+                    }
+                }
+                
+                if (userAnswers[currentQuestion] === index) {
+                    optionEl.classList.add('selected');
+                }
+
+                optionsContainerEl.appendChild(optionEl);
+            });
+            
+            questionTimeLeft = TIME_PER_MCQ;
+            questionTimerEl.textContent = `${questionTimeLeft}`;
+            renderQuestionNav();
+            
+            if (userAnswers[currentQuestion] !== null) {
+                reasoningBtn.classList.remove('disabled');
+            }
+        }
+
+        function selectOption(optionIndex) {
+            const question = quizData[currentQuestion];
+            userAnswers[currentQuestion] = optionIndex;
+            
+            reasoningBtn.classList.remove('disabled');
+            
+            const options = optionsContainerEl.querySelectorAll('.option');
+            options.forEach((option, index) => {
+                option.onclick = null;
+                option.classList.remove('selected', 'correct', 'incorrect');
+                
+                if (index === question.correctAnswer) {
+                    option.classList.add('correct');
+                } else if (index === optionIndex) {
+                    option.classList.add('incorrect');
+                }
+                
+                if (index === optionIndex) {
+                     option.classList.add('selected');
+                }
+            });
+
+            renderQuestionNav();
+            
+            setTimeout(() => {
+                navigateQuestion('next');
+            }, 800);
+        }
+
+        function navigateQuestion(direction) {
+            const totalQuestions = quizData.length;
+            let nextIndex;
+
+            if (typeof direction === 'number') {
+                nextIndex = direction;
+            } else if (direction === 'next') {
+                nextIndex = (currentQuestion + 1) % totalQuestions;
+            } else if (direction === 'prev') {
+                nextIndex = (currentQuestion - 1 + totalQuestions) % totalQuestions;
+            } else {
+                return;
+            }
+
+            if (nextIndex === currentQuestion) return;
+            
+            currentQuestion = nextIndex;
+            renderQuestion();
+        }
+
+        function toggleReasoning() {
+            if (reasoningBtn.classList.contains('disabled')) return;
+            
+            const question = quizData[currentQuestion];
+            if (reasoningEl.style.display === 'block') {
+                reasoningEl.style.display = 'none';
+            } else {
+                reasoningTextEl.textContent = question.reasoning;
+                reasoningEl.style.display = 'block';
+            }
+        }
+
+        function submitTest(isTimeout = false) {
+            if (!isTimeout && !confirm('Are you sure you want to submit the quiz?')) {
+                return;
+            }
+            
+            clearInterval(totalTimeInterval);
+            clearInterval(questionTimeInterval);
+
+            let correct = 0;
+            let incorrect = 0;
+            let unanswered = 0;
+
+            quizData.forEach((question, index) => {
+                if (userAnswers[index] === null) {
+                    unanswered++;
+                } else if (userAnswers[index] === question.correctAnswer) {
+                    correct++;
+                } else {
+                    incorrect++;
+                }
+            });
+
+            const totalQuestions = quizData.length;
+            const totalScore = (correct * MARK_PER_MCQ) - (incorrect * NEGATIVE_MARKING);
+            const totalMarks = totalQuestions * MARK_PER_MCQ;
+
+            correctCountEl.textContent = correct;
+            incorrectCountEl.textContent = incorrect;
+            unansweredCountEl.textContent = unanswered;
+            
+            const performancePercentage = (correct / totalQuestions) * 100;
+            performanceFillEl.style.width = `${performancePercentage}%`;
+
+            const savedStudentData = JSON.parse(localStorage.getItem('studentData') || '{}');
+            const lastAccessCode = localStorage.getItem('lastAccessCode') || 'N/A';
+            
+            let studentInfoHtml = '';
+            for (const [key, value] of Object.entries(savedStudentData)) {
+                studentInfoHtml += `<tr><td>${key}</td><td>${value}</td></tr>`;
+            }
+            studentInfoHtml += `<tr><td>Access Code Used</td><td>${lastAccessCode}</td></tr>`;
+            studentInfoTable.innerHTML = studentInfoHtml;
+
+            quizResultsTable.innerHTML = `
+                <tr><td>Quiz ID</td><td>${currentQuizId}</td></tr>
+                <tr><td>Total Questions</td><td>${totalQuestions}</td></tr>
+                <tr><td>Correct Answers</td><td>${correct}</td></tr>
+                <tr><td>Incorrect Answers</td><td>${incorrect}</td></tr>
+                <tr><td>Unanswered</td><td>${unanswered}</td></tr>
+                <tr><td>Your Score</td><td>${totalScore} / ${totalMarks}</td></tr>
+            `;
+
+            // --- NEW: SEND QUIZ RESULTS TO GOOGLE SHEET ---
+            if (lastAccessCode && lastAccessCode !== 'N/A') {
+                const resultsDataToSend = {
+                    type: 'quiz_result',
+                    accessCode: lastAccessCode,
+                    quizId: currentQuizId,
+                    totalQuestions: totalQuestions,
+                    correct: correct,
+                    incorrect: incorrect,
+                    unanswered: unanswered,
+                    totalScore: totalScore,
+                    totalMarks: totalMarks,
+                    studentName: savedStudentData['Student Name'] || 'Unknown' 
+                };
+
+                sendDataToSheet(resultsDataToSend)
+                    .then(response => {
+                        console.log('Sheet Results Update Response:', response);
+                    })
+                    .catch(error => {
+                        console.error('Sheet Results Update Error:', error);
+                        showQuizNotification('Submission Error', 'Failed to send results to the server sheet.', 'error');
+                    });
+            }
+            // ----------------------------------------------------
+
+
+            const results = JSON.parse(localStorage.getItem('wcwQuizResults') || '[]');
+            results.push({
+                studentName: savedStudentData['Student Name'] || 'Unknown',
+                accessCode: lastAccessCode,
+                quizId: currentQuizId,
+                totalQuestions: totalQuestions,
+                correct: correct,
+                incorrect: incorrect,
+                unanswered: unanswered,
+                totalScore: totalScore,
+                totalMarks: totalMarks,
+                timestamp: new Date().toISOString()
+            });
+            localStorage.setItem('wcwQuizResults', JSON.stringify(results));
+            
+            showQuizNotification('Quiz Completed!', `Your score: ${totalScore}/${totalMarks}. Check the results page for details.`, 'info');
+            
+            showPage('results-page');
+        }
+
+        function restartTest() {
+            if (confirm('Are you sure you want to retake the full test? Your current progress will be lost.')) {
+                quizData = quizData_WCW_LR_03;
+                currentQuestion = 0;
+                userAnswers = Array(quizData.length).fill(null);
+                timeLeft = quizData.length * TIME_PER_MCQ;
+                
+                showPage('quiz-page');
+                initQuiz();
+            }
+        }
+
+        function retakeIncorrect() {
+            const incorrectIndices = quizData.map((question, index) => {
+                const isIncorrect = userAnswers[index] !== null && 
+                                    userAnswers[index] !== question.correctAnswer;
+                return isIncorrect ? index : -1;
+            }).filter(index => index !== -1);
+            
+            if (incorrectIndices.length === 0) {
+                showQuizNotification('No Incorrect Questions', 'You have no incorrect questions to retake!', 'info');
+                return;
+            }
+            
+            quizData = incorrectIndices.map(index => quizData_WCW_LR_03[index]);
+            currentQuestion = 0;
+            userAnswers = Array(quizData.length).fill(null);
+            timeLeft = quizData.length * TIME_PER_MCQ;
+            
+            showPage('quiz-page');
+            initQuiz();
+        }
+
+        function viewAllMcqs() {
+            allMcqsList.innerHTML = '';
+            quizData_WCW_LR_03.forEach((question, index) => {
+                // Format the question with statement and assumptions on separate lines
+                let questionHTML = `
+                    <div class="statement"><strong>Statement:</strong> ${question.statement}</div>
+                    <div class="assumption"><strong>Assumption I:</strong> ${question.assumption1}</div>
+                    <div class="assumption"><strong>Assumption II:</strong> ${question.assumption2}</div>
+                `;
+                
+                const mcqItem = document.createElement('div');
+                mcqItem.classList.add('all-mcq-item');
+                mcqItem.innerHTML = `
+                    <div class="question-text">${index + 1}. ${questionHTML}</div>
+                    <div class="all-mcq-options">
+                        ${question.options.map((option, optIndex) => `
+                            <div class="all-mcq-option ${optIndex === question.correctAnswer ? 'correct' : ''}">
+                                ${option}
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="all-mcq-reasoning">
+                        <strong>Reasoning:</strong> ${question.reasoning}
+                    </div>
+                `;
+                allMcqsList.appendChild(mcqItem);
+            });
+            showPage('all-mcqs-page');
+        }
+    </script>
+</body>
+</html>
